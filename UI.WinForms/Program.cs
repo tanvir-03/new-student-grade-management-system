@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using UI.WinForms.Forms;
+using UI.WinForms.Presenters;
 
 namespace UI.WinForms
 {
@@ -17,8 +18,16 @@ namespace UI.WinForms
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
-            Application.Run(new StudentEditorForm());
+
+            // Create main form
+            var mainForm = new MainForm();
+
+            // Create presenter and wire events
+            var mainPresenter = new MainFormPresenter(mainForm);
+            mainPresenter.OnViewLoading();
+
+            // Run application
+            Application.Run(mainForm);
         }
     }
 }

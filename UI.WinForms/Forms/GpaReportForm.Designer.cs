@@ -28,98 +28,164 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.StudentName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CourseCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.button1 = new System.Windows.Forms.Button();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
-            this.GPA = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Result = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.btnComputeGpa = new System.Windows.Forms.Button();
+            this.progressBar = new System.Windows.Forms.ProgressBar();
+            this.lblStudentNameLabel = new System.Windows.Forms.Label();
+            this.lblStudentName = new System.Windows.Forms.Label();
+            this.lblCourseCountLabel = new System.Windows.Forms.Label();
+            this.lblCourseCount = new System.Windows.Forms.Label();
+            this.lblGpaLabel = new System.Windows.Forms.Label();
+            this.lblGpa = new System.Windows.Forms.Label();
+            this.lblPercentageLabel = new System.Windows.Forms.Label();
+            this.lblPercentage = new System.Windows.Forms.Label();
+            this.lblResultLabel = new System.Windows.Forms.Label();
+            this.lblResult = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // dataGridView1
+            // btnComputeGpa
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.StudentName,
-            this.CourseCount,
-            this.GPA,
-            this.Result});
-            this.dataGridView1.Location = new System.Drawing.Point(41, 91);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(643, 162);
-            this.dataGridView1.TabIndex = 0;
+            this.btnComputeGpa.Location = new System.Drawing.Point(12, 23);
+            this.btnComputeGpa.Name = "btnComputeGpa";
+            this.btnComputeGpa.Size = new System.Drawing.Size(120, 30);
+            this.btnComputeGpa.TabIndex = 1;
+            this.btnComputeGpa.Text = "Compute GPA";
+            this.btnComputeGpa.UseVisualStyleBackColor = true;
             // 
-            // StudentName
+            // progressBar
             // 
-            this.StudentName.HeaderText = "Student Name";
-            this.StudentName.MinimumWidth = 6;
-            this.StudentName.Name = "StudentName";
-            this.StudentName.Width = 125;
+            this.progressBar.Location = new System.Drawing.Point(138, 23);
+            this.progressBar.Name = "progressBar";
+            this.progressBar.Size = new System.Drawing.Size(450, 30);
+            this.progressBar.TabIndex = 2;
+            this.progressBar.Visible = false;
             // 
-            // CourseCount
+            // lblStudentNameLabel
             // 
-            this.CourseCount.HeaderText = "Course Count";
-            this.CourseCount.MinimumWidth = 6;
-            this.CourseCount.Name = "CourseCount";
-            this.CourseCount.Width = 125;
+            this.lblStudentNameLabel.AutoSize = true;
+            this.lblStudentNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStudentNameLabel.Location = new System.Drawing.Point(12, 80);
+            this.lblStudentNameLabel.Name = "lblStudentNameLabel";
+            this.lblStudentNameLabel.Size = new System.Drawing.Size(115, 17);
+            this.lblStudentNameLabel.TabIndex = 3;
+            this.lblStudentNameLabel.Text = "Student Name:";
             // 
-            // button1
+            // lblStudentName
             // 
-            this.button1.Location = new System.Drawing.Point(41, 29);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(161, 35);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Compute GPA";
-            this.button1.UseVisualStyleBackColor = true;
+            this.lblStudentName.AutoSize = true;
+            this.lblStudentName.Location = new System.Drawing.Point(180, 80);
+            this.lblStudentName.Name = "lblStudentName";
+            this.lblStudentName.Size = new System.Drawing.Size(0, 13);
+            this.lblStudentName.TabIndex = 4;
             // 
-            // progressBar1
+            // lblCourseCountLabel
             // 
-            this.progressBar1.Location = new System.Drawing.Point(208, 29);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(476, 35);
-            this.progressBar1.TabIndex = 2;
+            this.lblCourseCountLabel.AutoSize = true;
+            this.lblCourseCountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblCourseCountLabel.Location = new System.Drawing.Point(12, 120);
+            this.lblCourseCountLabel.Name = "lblCourseCountLabel";
+            this.lblCourseCountLabel.Size = new System.Drawing.Size(108, 17);
+            this.lblCourseCountLabel.TabIndex = 5;
+            this.lblCourseCountLabel.Text = "Course Count:";
             // 
-            // GPA
+            // lblCourseCount
             // 
-            this.GPA.HeaderText = "GPA";
-            this.GPA.MinimumWidth = 6;
-            this.GPA.Name = "GPA";
-            this.GPA.Width = 125;
+            this.lblCourseCount.AutoSize = true;
+            this.lblCourseCount.Location = new System.Drawing.Point(180, 120);
+            this.lblCourseCount.Name = "lblCourseCount";
+            this.lblCourseCount.Size = new System.Drawing.Size(0, 13);
+            this.lblCourseCount.TabIndex = 6;
             // 
-            // Result
+            // lblGpaLabel
             // 
-            this.Result.HeaderText = "Result";
-            this.Result.MinimumWidth = 6;
-            this.Result.Name = "Result";
-            this.Result.Width = 125;
+            this.lblGpaLabel.AutoSize = true;
+            this.lblGpaLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblGpaLabel.Location = new System.Drawing.Point(12, 160);
+            this.lblGpaLabel.Name = "lblGpaLabel";
+            this.lblGpaLabel.Size = new System.Drawing.Size(45, 17);
+            this.lblGpaLabel.TabIndex = 7;
+            this.lblGpaLabel.Text = "GPA:";
+            // 
+            // lblGpa
+            // 
+            this.lblGpa.AutoSize = true;
+            this.lblGpa.Location = new System.Drawing.Point(180, 160);
+            this.lblGpa.Name = "lblGpa";
+            this.lblGpa.Size = new System.Drawing.Size(0, 13);
+            this.lblGpa.TabIndex = 8;
+            // 
+            // lblPercentageLabel
+            // 
+            this.lblPercentageLabel.AutoSize = true;
+            this.lblPercentageLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblPercentageLabel.Location = new System.Drawing.Point(12, 200);
+            this.lblPercentageLabel.Name = "lblPercentageLabel";
+            this.lblPercentageLabel.Size = new System.Drawing.Size(89, 17);
+            this.lblPercentageLabel.TabIndex = 9;
+            this.lblPercentageLabel.Text = "Percentage:";
+            // 
+            // lblPercentage
+            // 
+            this.lblPercentage.AutoSize = true;
+            this.lblPercentage.Location = new System.Drawing.Point(180, 200);
+            this.lblPercentage.Name = "lblPercentage";
+            this.lblPercentage.Size = new System.Drawing.Size(0, 13);
+            this.lblPercentage.TabIndex = 10;
+            // 
+            // lblResultLabel
+            // 
+            this.lblResultLabel.AutoSize = true;
+            this.lblResultLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblResultLabel.Location = new System.Drawing.Point(12, 240);
+            this.lblResultLabel.Name = "lblResultLabel";
+            this.lblResultLabel.Size = new System.Drawing.Size(62, 17);
+            this.lblResultLabel.TabIndex = 11;
+            this.lblResultLabel.Text = "Result:";
+            // 
+            // lblResult
+            // 
+            this.lblResult.AutoSize = true;
+            this.lblResult.Location = new System.Drawing.Point(180, 240);
+            this.lblResult.Name = "lblResult";
+            this.lblResult.Size = new System.Drawing.Size(0, 13);
+            this.lblResult.TabIndex = 12;
             // 
             // GpaReportForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.progressBar1);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.dataGridView1);
+            this.ClientSize = new System.Drawing.Size(600, 300);
+            this.Controls.Add(this.lblResult);
+            this.Controls.Add(this.lblResultLabel);
+            this.Controls.Add(this.lblPercentage);
+            this.Controls.Add(this.lblPercentageLabel);
+            this.Controls.Add(this.lblGpa);
+            this.Controls.Add(this.lblGpaLabel);
+            this.Controls.Add(this.lblCourseCount);
+            this.Controls.Add(this.lblCourseCountLabel);
+            this.Controls.Add(this.lblStudentName);
+            this.Controls.Add(this.lblStudentNameLabel);
+            this.Controls.Add(this.progressBar);
+            this.Controls.Add(this.btnComputeGpa);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "GpaReportForm";
-            this.Text = "GpaReportForm";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Text = "GPA Report";
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn StudentName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn CourseCount;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.ProgressBar progressBar1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn GPA;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Result;
+        private System.Windows.Forms.Button btnComputeGpa;
+        private System.Windows.Forms.ProgressBar progressBar;
+        private System.Windows.Forms.Label lblStudentNameLabel;
+        private System.Windows.Forms.Label lblStudentName;
+        private System.Windows.Forms.Label lblCourseCountLabel;
+        private System.Windows.Forms.Label lblCourseCount;
+        private System.Windows.Forms.Label lblGpaLabel;
+        private System.Windows.Forms.Label lblGpa;
+        private System.Windows.Forms.Label lblPercentageLabel;
+        private System.Windows.Forms.Label lblPercentage;
+        private System.Windows.Forms.Label lblResultLabel;
+        private System.Windows.Forms.Label lblResult;
     }
 }

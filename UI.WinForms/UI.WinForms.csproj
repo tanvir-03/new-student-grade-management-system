@@ -64,6 +64,9 @@
     <Compile Include="Forms\StudentEditorForm.Designer.cs">
       <DependentUpon>StudentEditorForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Presenters\GpaReportPresenter.cs" />
+    <Compile Include="Presenters\MainFormPresenter.cs" />
+    <Compile Include="Presenters\StudentEditorPresenter.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Forms\GpaReportForm.resx">
