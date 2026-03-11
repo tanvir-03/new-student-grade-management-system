@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Application.Core.Views;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace UI.WinForms.Forms
 {
-    public partial class StudentEditorForm : Form
+    public partial class StudentEditorForm : Form, IStudentEditorView
     {
         public StudentEditorForm()
         {
@@ -60,6 +61,10 @@ namespace UI.WinForms.Forms
             if (ValidateForm())
             {
                 SaveStudent?.Invoke(this, EventArgs.Empty);
+
+                // Set dialog result and close form after presenter handles the save
+                this.DialogResult = DialogResult.OK;
+                this.Close();
             }
         }
 
@@ -171,17 +176,17 @@ namespace UI.WinForms.Forms
             set { txtStudentId.Text = value; }
         }
 
-        public List<GradeData> Grades
+        public List<GradeViewData> Grades
         {
             get
             {
-                var grades = new List<GradeData>();
+                var grades = new List<GradeViewData>();
                 foreach (DataGridViewRow row in dgvGrades.Rows)
                 {
                     if (row.IsNewRow) continue;
                     if (string.IsNullOrWhiteSpace(row.Cells["CourseName"].Value?.ToString())) continue;
 
-                    grades.Add(new GradeData
+                    grades.Add(new GradeViewData
                     {
                         CourseName = row.Cells["CourseName"].Value?.ToString() ?? string.Empty,
                         Credits = int.TryParse(row.Cells["Credits"].Value?.ToString(), out int c) ? c : 0,

@@ -1,17 +1,23 @@
-﻿using System;
+﻿using Application.Core.Views;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace UI.WinForms.Forms
 {
-    public partial class MainForm : Form
+    public partial class MainForm : Form, IMainFormView
     {
+        private Application.Core.Presenters.MainFormPresenter _presenter;
+
         public MainForm()
         {
             InitializeComponent();
             InitializeEventHandlers();
+        }
+
+        public void SetPresenter(Application.Core.Presenters.MainFormPresenter presenter)
+        {
+            _presenter = presenter;
         }
 
         private void InitializeEventHandlers()
@@ -81,18 +87,18 @@ namespace UI.WinForms.Forms
         }
 
         // Properties for MVP pattern - Data binding
-        public List<StudentRowData> StudentsData
+        public List<StudentRowViewData> StudentsData
         {
             get
             {
-                var students = new List<StudentRowData>();
+                var students = new List<StudentRowViewData>();
                 foreach (DataGridViewRow row in dgvStudents.Rows)
                 {
                     if (row.IsNewRow) continue;
-                    students.Add(new StudentRowData
+                    students.Add(new StudentRowViewData
                     {
                         Id = row.Cells["Id"].Value?.ToString() ?? string.Empty,
-                        Name = row.Cells["NameColumn"].Value?.ToString() ?? string.Empty,
+                        Name = row.Cells["Name"].Value?.ToString() ?? string.Empty,
                         StudentId = row.Cells["StudentId"].Value?.ToString() ?? string.Empty,
                         CourseCount = row.Cells["CourseCount"].Value?.ToString() ?? string.Empty
                     });
@@ -124,6 +130,48 @@ namespace UI.WinForms.Forms
                 dgvStudents.ClearSelection();
                 dgvStudents.Rows[index].Selected = true;
             }
+        }
+
+        public void HandleAddStudent()
+        {
+            var studentForm = new StudentEditorForm();
+            var studentPresenter = new Application.Core.Presenters.StudentEditorPresenter(studentForm);
+
+            if (studentForm.ShowDialog() == DialogResult.OK)
+            {
+                var student = studentPresenter.CurrentStudent;
+                if (student != null && _presenter != null)
+                {
+                    _presenter.AddStudent(student);
+                    MessageBox.Show("Student added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        public void HandleEditStudent(Application.Core.Models.Student student)
+        {
+            var studentForm = new StudentEditorForm();
+            var studentPresenter = new Application.Core.Presenters.StudentEditorPresenter(studentForm, student);
+
+            if (studentForm.ShowDialog() == DialogResult.OK)
+            {
+                var updatedStudent = studentPresenter.CurrentStudent;
+                if (updatedStudent != null && _presenter != null)
+                {
+                    _presenter.UpdateStudent(updatedStudent);
+                    MessageBox.Show("Student updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        public void HandleComputeGpa(Application.Core.Models.Student student)
+        {
+            var reportForm = new GpaReportForm();
+            var gpaPresenter = new Application.Core.Presenters.GpaReportPresenter(
+                reportForm,
+                Application.Core.ServiceFactory.GetGpaService(),
+                student);
+            reportForm.ShowDialog();
         }
 
         protected override void OnLoad(EventArgs e)

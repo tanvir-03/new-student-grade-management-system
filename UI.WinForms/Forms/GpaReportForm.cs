@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Application.Core.Views;
+using System;
 using System.Windows.Forms;
 
 namespace UI.WinForms.Forms
 {
-    public partial class GpaReportForm : Form
+    public partial class GpaReportForm : Form, IGpaReportView
     {
         private bool _isComputingGpa = false;
 

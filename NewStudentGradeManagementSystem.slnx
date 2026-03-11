@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="UI.WinForms/UI.WinForms.csproj" Id="9c15c48f-55c1-44a5-95dc-46029986ef65" />
+  <Project Path="Application.Core/Application.Core.csproj" Id="2fdacd84-76e0-4da0-a69e-790387e8bb37">
+    <Platform Solution="Debug|*" Project="x64" />
+  </Project>
+  <Project Path="UI.WinForms/UI.WinForms.csproj" Id="9c15c48f-55c1-44a5-95dc-46029986ef65">
+    <Platform Solution="Debug|*" Project="x64" />
+  </Project>
 </Solution>
